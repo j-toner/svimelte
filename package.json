@@ -1,0 +1,33 @@
+{
+	"name": "svimelte",
+	"version": "0.1.0",
+	"description": "Vim keys for a Svelte textarea: modes, motions, operators, text objects, registers, dot repeat.",
+	"license": "MIT",
+	"type": "module",
+	"sideEffects": false,
+	"repository": "github:j-toner/svimelte",
+	"packageManager": "pnpm@12.23.0",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"svelte": "./dist/index.js",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": ["dist", "!dist/**/*.test.*", "!dist/**/*.oracle.json"],
+	"scripts": {
+		"package": "svelte-package -i src -o dist",
+		"prepare": "svelte-package -i src -o dist",
+		"check": "tsc -p .",
+		"test": "vitest --dir src"
+	},
+	"peerDependencies": {
+		"svelte": "^5.29.0"
+	},
+	"devDependencies": {
+		"@sveltejs/package": "^2.5.0",
+		"svelte": "^5.57.2",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.2"
+	}
+}

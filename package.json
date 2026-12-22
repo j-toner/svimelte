@@ -8,18 +8,19 @@
 	"repository": "github:j-toner/svimelte",
 	"packageManager": "pnpm@12.23.0",
 	"exports": {
-		".": {
-			"types": "./dist/index.d.ts",
-			"svelte": "./dist/index.js",
-			"default": "./dist/index.js"
-		}
+		".": "./src/index.ts"
 	},
-	"files": ["dist", "!dist/**/*.test.*", "!dist/**/*.oracle.json"],
+	"files": [
+		"src",
+		"dist",
+		"!**/*.test.*",
+		"!**/*.oracle.json"
+	],
 	"scripts": {
 		"package": "svelte-package -i src -o dist",
-		"prepare": "svelte-package -i src -o dist",
 		"check": "tsc -p .",
-		"test": "vitest --dir src"
+		"test": "vitest --dir src",
+		"prepublishOnly": "pnpm package"
 	},
 	"peerDependencies": {
 		"svelte": "^5.29.0"
@@ -29,5 +30,14 @@
 		"svelte": "^5.57.2",
 		"typescript": "^6.0.3",
 		"vitest": "^5.1.2"
+	},
+	"publishConfig": {
+		"exports": {
+			".": {
+				"types": "./dist/index.d.ts",
+				"svelte": "./dist/index.js",
+				"default": "./dist/index.js"
+			}
+		}
 	}
 }

@@ -28,7 +28,7 @@ Without Svelte: `attachVim(el, { onMode, onSave })` returns a cleanup function. 
 pnpm add github:j-toner/svimelte
 ```
 
-Installing builds `dist/` through the `prepare` script.
+The package ships its TypeScript source, so it needs a bundler that compiles TypeScript, such as Vite or SvelteKit.
 
 ## Develop
 
